@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taboga Eco Boutique Hotel</title>
+  <meta name="description" content="Eco-boutique frente al mar en Costa Esmeralda, Veracruz. Reserva directo." />
+
+  <!-- Brand color -->
+  <meta name="theme-color" content="#247874" />
+
+  <!-- Favicon (lo subimos después a /assets) -->
+  <link rel="icon" href="assets/taboga-favicon-512.png" sizes="512x512" />
+
+  <style>
+    :root{
+      --teal:#247874;
+      --bg:#fbfbfb;
+      --text:#101314;
+      --muted:#5b6468;
+      --card:#ffffff;
+      --border:rgba(16,19,20,.10);
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter:saturate(1.2) blur(10px);
+      background:rgba(251,251,251,.85);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand img{width:42px; height:42px; object-fit:contain}
+    .brand .name{font-weight:700; letter-spacing:.2px}
+    .brand .tag{font-size:12px; color:var(--muted); margin-top:2px}
+    .links{display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .links a{font-size:14px; color:var(--muted)}
+    .links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--card);
+      font-weight:600;
+      box-shadow:0 6px 20px rgba(0,0,0,.06);
+    }
+    .btn.primary{
+      background:var(--teal);
+      color:white;
+      border-color:rgba(255,255,255,.18);
+      box-shadow:0 12px 30px rgba(36,120,116,.25);
+    }
+    .hero{
+      padding:56px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    h1{font-size:44px; line-height:1.05; margin:0 0 14px}
+    .sub{font-size:16px; color:var(--muted); margin:0 0 18px}
+    .ctas{display:flex; gap:12px; flex-wrap:wrap}
+    .bullets{margin:16px 0 0; padding:0; list-style:none; color:var(--muted)}
+    .bullets li{margin:8px 0}
+    .kicker{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-weight:800}
+    .mini-title{font-size:18px; font-weight:800; margin:10px 0 10px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    section{padding:26px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:12px}
+    .section-title h2{margin:0; font-size:26px}
+    .section-title p{margin:0; color:var(--muted); font-size:14px}
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .menu-img{
+      width:100%;
+      border-radius:14px;
+      border:1px solid var(--border);
+      display:block;
+    }
+    .floating{
+      position:fixed; right:16px; bottom:16px; z-index:30;
+    }
+    .floating a{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      background:var(--teal);
+      color:#fff;
+      font-weight:800;
+      box-shadow:0 18px 40px rgba(36,120,116,.30);
+    }
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .links{gap:12px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <!-- Sube tu logo a: /assets/taboga-logo-teal.png -->
+        <img src="assets/taboga-logo-teal.png" alt="Taboga logo">
+        <div>
+          <div class="name">Taboga</div>
+          <div class="tag">Eco Boutique Hotel</div>
+        </div>
+      </div>
+
+      <div class="links">
+        <a href="#cuartos">Cuartos y Cabañas</a>
+        <a href="#restaurante">Restaurante</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#llegar">Cómo llegar</a>
+        <a href="#contacto">Contacto</a>
+        <!-- Idioma (lo activamos cuando hagamos /en/) -->
+        <a class="btn" href="en/">EN</a>
+        <a class="btn primary" href="#reservar">Reservar</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="panel">
+        <div class="kicker">Costa Esmeralda, Veracruz</div>
+        <h1>Un eco-boutique frente al mar para desconectar de verdad.</h1>
+        <p class="sub">
+          Playa tranquila, diseño minimalista y servicio personalizado. Ideal para escapadas en pareja, descanso total y experiencias en la costa.
+        </p>
+
+        <div class="ctas" id="reservar">
+          <!-- CAMBIA este link por tu WhatsApp real -->
+          <a class="btn primary" href="https://wa.me/52XXXXXXXXXX" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+          <!-- CAMBIA este link por tu Google Maps real -->
+          <a class="btn" href="#llegar">Cómo llegar</a>
+        </div>
+
+        <ul class="bullets">
+          <li>✔️ Reserva directa (sin fricción) + confirmación rápida</li>
+          <li>✔️ Políticas claras para reducir riesgo antes de pagar</li>
+          <li>✔️ Experiencias cercanas: manglares, Papantla, El Tajín</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="mini-title">Lo esencial</div>
+        <div class="grid">
+          <div class="card"><h3>Playa tranquila</h3><p>Ideal para descansar sin aglomeraciones.</p></div>
+          <div class="card"><h3>Alberca</h3><p>Área para relajarte con vista y calma.</p></div>
+          <div class="card"><h3>Restaurante & Bar</h3><p>Cocina local e internacional (menús abajo).</p></div>
+        </div>
+
+        <div class="mini-title" style="margin-top:16px;">Para decidir sin estrés</div>
+        <div class="grid">
+          <div class="card"><h3>Acceso explicado</h3><p>Sección “Cómo llegar” con puntos clave.</p></div>
+          <div class="card"><h3>Preguntas frecuentes</h3><p>Resolvemos objeciones antes de reservar.</p></div>
+          <div class="card"><h3>Contacto directo</h3><p>WhatsApp visible siempre.</p></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="cuartos">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Cuartos y Cabañas</h2>
+          <p>Luego metemos fotos reales y tipos exactos.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Cabañas ecológicas</h3>
+            <p>Ambiente natural, privacidad y descanso.</p>
+          </div>
+          <div class="card">
+            <h3>Habitaciones / Suites</h3>
+            <p>Diseño limpio, comodidad y detalles premium.</p>
+          </div>
+          <div class="card">
+            <h3>Para parejas y familias</h3>
+            <p>Opciones según el plan de viaje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="restaurante">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Restaurante</h2>
+          <p>Menús (capturas). Precios sujetos a cambio.</p>
+        </div>
+
+        <div class="two">
+          <div class="panel">
+            <div class="mini-title">Menú Desayunos</div>
+            <!-- Sube tus imágenes a: /assets/menu/desayunos-1.png etc -->
+            <img class="menu-img" src="assets/menu/desayunos-1.png" alt="Menú desayunos página 1">
+            <div style="height:10px"></div>
+            <img class="menu-img" src="assets/menu/desayunos-2.png" alt="Menú desayunos página 2">
+          </div>
+
+          <div class="panel">
+            <div class="mini-title">Menú Comidas</div>
+            <img class="menu-img" src="assets/menu/comidas-1.png" alt="Menú comidas página 1">
+            <div style="height:10px"></div>
+            <img class="menu-img" src="assets/menu/comidas-2.png" alt="Menú comidas página 2">
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="panel">
+          <div class="mini-title">Menú Bar</div>
+          <div class="two">
+            <img class="menu-img" src="assets/menu/bar-1.png" alt="Menú bar página 1">
+            <img class="menu-img" src="assets/menu/bar-2.png" alt="Menú bar página 2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencias">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Experiencias</h2>
+          <p>Que el viaje sea el plan (no “stand by”).</p>
+        </div>
+
+        <div class="grid">
+          <div class="card"><h3>Manglares / Kayak</h3><p>Explora la naturaleza cerca del hotel.</p></div>
+          <div class="card"><h3>Paddleboard</h3><p>Actividad tranquila para disfrutar el agua.</p></div>
+          <div class="card"><h3>Escapada cultural</h3><p>Papantla, El Tajín y zona cercana.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="llegar">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Cómo llegar</h2>
+          <p>Lo explicamos claro para quitar fricción.</p>
+        </div>
+
+        <div class="panel">
+          <p style="margin:0; color:var(--muted)">
+            Aquí luego ponemos: rutas recomendadas, tiempos, peajes, puntos críticos y el botón directo a Google Maps.
+          </p>
+          <div style="height:12px"></div>
+          <a class="btn" href="https://maps.google.com/?q=Taboga%20Eco%20Boutique%20Hotel" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Contacto</h2>
+          <p>Respuesta rápida = más conversiones.</p>
+        </div>
+
+        <div class="two">
+          <div class="panel">
+            <div class="mini-title">Reserva directa</div>
+            <p style="margin:0; color:var(--muted)">WhatsApp (recomendado), email y teléfono.</p>
+            <div style="height:12px"></div>
+            <a class="btn primary" href="https://wa.me/52XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+            <div style="height:10px"></div>
+            <div style="color:var(--muted); font-size:14px">
+              <div><b>Email:</b> contacto@taboga.com.mx</div>
+              <div><b>Tel:</b> +52 XX XXXX XXXX</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="mini-title">Políticas (placeholder)</div>
+            <p style="margin:0; color:var(--muted)">
+              Aquí luego ponemos: cancelación, depósitos, no mascotas, no fumar, check-in/out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div>© <span id="y"></span> Taboga Eco Boutique Hotel. Todos los derechos reservados.</div>
+        <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+      </div>
+    </footer>
+  </main>
+
+  <div class="floating">
+    <a href="https://wa.me/52XXXXXXXXXX" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</body>
+</html>
